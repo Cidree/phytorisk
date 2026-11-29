@@ -4,7 +4,7 @@
 \alias{mec_soilwater}
 \title{Transport through soil water}
 \usage{
-mec_soilwater(dem, poi, th = 100, quiet = FALSE)
+mec_soilwater(dem, poi, th = 100, quiet = FALSE, buildings = NULL)
 }
 \arguments{
 \item{dem}{A single-band \code{SpatRaster} with a digital elevation model}
@@ -16,6 +16,13 @@ to run the simulations}
 
 \item{quiet}{A logical value. If \code{TRUE}, suppresses any informational messages.
 Defaults to \code{FALSE}.}
+
+\item{buildings}{Optional. An \code{sf} object with building footprints
+(polygons) or building points, e.g. from the cadastre, OpenStreetMap or
+LiDAR points classified as buildings. If supplied, the function warns when
+\code{poi} lies within 10 m of a building, a frequent sign that the point is
+a house or farmstead rather than an infection focus. Defaults to \code{NULL}
+(no check).}
 }
 \value{
 A \code{SpatRaster}
