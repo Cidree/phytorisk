@@ -4,7 +4,7 @@
 \alias{move_towards_food}
 \title{(Internal) Move animals towards food}
 \usage{
-move_towards_food(animal, food_coords, pixel_size, exclusion_area_sf)
+move_towards_food(animal, food_coords, pixel_size, exclusion_area_sf = NULL)
 }
 \arguments{
 \item{animal}{location of the animal}
@@ -13,7 +13,7 @@ move_towards_food(animal, food_coords, pixel_size, exclusion_area_sf)
 
 \item{pixel_size}{size of the pixel}
 
-\item{exclusion_area_sf}{area of exclusion}
+\item{exclusion_area_sf}{area of exclusion (sf), or NULL (default) for none}
 }
 \value{
 a new animal

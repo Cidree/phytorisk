@@ -221,7 +221,7 @@ Animal <- function(x, y, crs) { # nocov start
 #' @param animal location of the animal
 #' @param food_coords coordinates of food
 #' @param pixel_size size of the pixel
-#' @param exclusion_area_sf area of exclusion
+#' @param exclusion_area_sf area of exclusion (sf), or NULL (default) for none
 #'
 #' @importFrom stats runif
 #'
@@ -231,7 +231,7 @@ move_towards_food <- function(
   animal, 
   food_coords, 
   pixel_size, 
-  exclusion_area_sf
+  exclusion_area_sf = NULL
 ) { # nocov start
 
   ## maximum number of iterations to avoid exclusion area
@@ -274,7 +274,9 @@ move_towards_food <- function(
     sf::st_crs(new_animal) <- sf::st_crs(animal)  # maintain original CRS
 
     ## verify if the new point is within the exclusion area
-    if (length(sf::st_intersects(new_animal, exclusion_area_sf)) == 0 || 
+    ## (lengths(), not length(): st_intersects() returns one element per point)
+    if (is.null(exclusion_area_sf) ||
+      lengths(sf::st_intersects(new_animal, exclusion_area_sf)) == 0 ||
       attempts >= max_attempts) {
       ## exit the loop if the animal is not within the exclusion area 
       ## or if we reached the maximum number of attempts
