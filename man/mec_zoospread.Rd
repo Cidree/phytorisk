@@ -13,7 +13,8 @@ mec_zoospread(
   pixel_size = 1,
   n_iter = 10,
   dist = 5,
-  quiet = FALSE
+  quiet = FALSE,
+  buildings = NULL
 )
 }
 \arguments{
@@ -38,6 +39,13 @@ POI (susceptible to inoculum)}
 
 \item{quiet}{A logical value. If \code{TRUE}, suppresses any informational messages.
 Defaults to \code{FALSE}.}
+
+\item{buildings}{Optional. An \code{sf} object with building footprints
+(polygons) or building points, e.g. from the cadastre, OpenStreetMap or
+LiDAR points classified as buildings. If supplied, the function warns when
+\code{poi} lies within 10 m of a building, a frequent sign that the point is
+a house or farmstead rather than an infection focus. Defaults to \code{NULL}
+(no check).}
 }
 \value{
 A \code{SpatRaster}

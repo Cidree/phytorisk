@@ -9,6 +9,7 @@
 #' @template aoi
 #' @template poi
 #' @template quiet
+#' @template buildings
 #'
 #' @returns A \code{SpatRaster}
 #' @export
@@ -55,13 +56,14 @@
 #' ## simulate mechanism
 #' mec_rootcontact_sr <- mec_rootcontact(trees_sr, study_area_sf, poi_sf)
 #' }
-mec_rootcontact <- function(treecover, aoi, poi, quiet = FALSE) {
+mec_rootcontact <- function(treecover, aoi, poi, quiet = FALSE, buildings = NULL) {
 
   # 0. Validate inputs
   assert_spatraster(treecover, "treecover")
   assert_sf(aoi, "aoi", c("POLYGON", "MULTIPOLYGON"))
   assert_sf_point(poi, "poi")
   assert_logic(quiet, "quiet")
+  check_poi_buildings(poi, buildings)
   assert_same_crs(treecover, "treecover", aoi, "aoi")
   assert_same_crs(treecover, "treecover", poi, "poi")
 

@@ -13,6 +13,7 @@
 #' @param dist Filter trajectories less than the specified meters away of the
 #' POI (susceptible to inoculum)
 #' @template quiet
+#' @template buildings
 #'
 #' @returns A \code{SpatRaster}
 #' @importFrom stats aggregate
@@ -85,7 +86,8 @@ mec_zoospread <- function(
   pixel_size = 1,
   n_iter = 10,
   dist = 5,
-  quiet = FALSE) {
+  quiet = FALSE,
+  buildings = NULL) {
   
   # 0. Validate inputs
   
@@ -108,6 +110,7 @@ mec_zoospread <- function(
   assert_integer_scalar(n_iter, "n_iter")
   assert_positive_numeric(dist, "dist")
   assert_logic(quiet, "quiet")
+  check_poi_buildings(poi, buildings)
 
   ## Ensure POI is within the treecover
   if (!terra::is.related(terra::vect(poi), mec_surfacewater$mec_surfacewater, "intersects")) {

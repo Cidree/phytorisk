@@ -9,6 +9,7 @@
 #' @template poi
 #' @template th
 #' @template quiet
+#' @template buildings
 #'
 #' @returns A \code{SpatRaster}
 #' @export
@@ -52,7 +53,7 @@
 #'
 #' ## simulate mechanism
 #' mec_soilwater_sr <- mec_soilwater(dem_sr, poi_sf)
-mec_soilwater <- function(dem, poi, th = 100, quiet = FALSE) {
+mec_soilwater <- function(dem, poi, th = 100, quiet = FALSE, buildings = NULL) {
 
   # 0. Validate inputs
   assert_spatraster(dem, "dem")
@@ -60,6 +61,7 @@ mec_soilwater <- function(dem, poi, th = 100, quiet = FALSE) {
   assert_same_crs(dem, "dem", poi, "poi")
   assert_positive_numeric(th, "th")
   assert_logic(quiet, "quiet")
+  check_poi_buildings(poi, buildings)
 
   ## Ensure POI is within the DEM
   if (!terra::is.related(terra::vect(poi), dem, "intersects")) {

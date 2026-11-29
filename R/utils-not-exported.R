@@ -319,3 +319,44 @@ stay_within_area <- function(animal, aoi) { # nocov start
 
   return(animal)
 } # nocov end
+
+
+
+
+
+#'  (Internal) Warn if the point of interest lies on or next to a building
+#'
+#' The coordinates given for an estate are often those of its house. This
+#' check warns when the POI is within `dist` meters of a building, so that a
+#' building is not simulated as an infection focus by mistake.
+#'
+#' @param poi a single-point sf object
+#' @param buildings an sf object with buildings, or NULL to skip the check
+#' @param dist distance threshold in meters
+#'
+#' @return the POI, invisibly
+#' @keywords internal
+check_poi_buildings <- function(poi, buildings = NULL, dist = 10) {
+
+  if (is.null(buildings)) return(invisible(poi))
+
+  if (!inherits(buildings, c("sf", "sfc"))) {
+    cli::cli_abort(
+      "{.arg buildings} must be an {.cls sf} or {.cls sfc} object.",
+      call = parent.frame()
+    )
+  }
+  if (length(sf::st_geometry(buildings)) == 0) return(invisible(poi))
+
+  buildings <- sf::st_transform(sf::st_geometry(buildings), sf::st_crs(poi))
+  d <- min(as.numeric(sf::st_distance(poi, buildings)))
+
+  if (d <= dist) {
+    cli::cli_warn(c(
+      "{.arg poi} is {round(d, 1)} m from a building.",
+      "i" = "Is it an infection focus or the location of a house or farmstead?"
+    ))
+  }
+
+  invisible(poi)
+}

@@ -10,6 +10,7 @@
 #' @template poi
 #' @template buffer
 #' @template quiet
+#' @template buildings
 #'
 #' @returns A list with the surface flow risk (SpatRaster), and the surface
 #' water (sf)
@@ -54,7 +55,8 @@
 #' ## simulate mechanism
 #' mec_soilwater_sr <- mec_soilwater(dem_sr, poi_sf)
 #' mec_surface_sr <- mec_surfacewater(dem_sr, mec_soilwater_sr, poi_sf)
-mec_surfacewater <- function(dem, mec_soilwater, poi, buffer = 50, quiet = FALSE) {
+mec_surfacewater <- function(dem, mec_soilwater, poi, buffer = 50, quiet = FALSE,
+                             buildings = NULL) {
 
   # 0. Validate inputs
   assert_spatraster(dem, "dem")
@@ -65,6 +67,7 @@ mec_surfacewater <- function(dem, mec_soilwater, poi, buffer = 50, quiet = FALSE
   assert_same_crs(dem, "dem", poi, "poi")
   assert_positive_numeric(buffer, "buffer")
   assert_logic(quiet, "quiet")
+  check_poi_buildings(poi, buildings)
   if (all(names(mec_soilwater) != c("mec_soilwater", "streams"))) {
     cli::cli_abort("`mec_soilwater` must be the result of the {.topic phytorisk::mec_soilwater}")
   }
